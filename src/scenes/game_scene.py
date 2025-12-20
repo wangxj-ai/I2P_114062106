@@ -314,7 +314,8 @@ class GameScene(Scene):
                 online_players.append(p)
 
             # 存快照給 draw 用（避免 draw 再去呼叫 online_manager）
-            self._online_snapshot = online_players
+            if online_players:
+                self._online_snapshot = online_players
 
             active_ids: set[int] = set()
 
@@ -382,13 +383,14 @@ class GameScene(Scene):
                 anim.update(dt)
 
             # 清掉已離線或不在同地圖的玩家
+            '''
             stale_ids = [pid for pid in self.online_anims.keys() if pid not in active_ids]
             for sid in stale_ids:
                 self.online_anims.pop(sid, None)
                 self.online_last_pos.pop(sid, None)
                 self.online_move_timer.pop(sid, None)
                 self.online_dirs.pop(sid, None)
-
+            '''
         # 9) NPC 互動：玩家是否走進「敵訓練師面前」
         self.npc_in_front = None
         if player:
